@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    tools:context=".OpinionFragment"
+    android:background="?android:attr/colorBackground" >
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="32dp"
+        android:theme="@style/Widget.CoffeShops.Toolbar"
+        app:title="Coffee Shops" />
+
+    <!-- Título de la cafetería, elemento compartido para la transición -->
+    <TextView
+        android:id="@+id/titulo_detalle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="16dp"
+        android:text="Coffee Room"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:transitionName="titulo_transicion"
+        android:textColor="?android:attr/textColorPrimary" />
+
+    <!-- RecyclerView para mostrar las opiniones en una cuadrícula -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_opiniones"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp"
+        android:clipToPadding="false"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        app:spanCount="2"
+        tools:listitem="@layout/item_opinion_card" />
+
+</LinearLayout>
